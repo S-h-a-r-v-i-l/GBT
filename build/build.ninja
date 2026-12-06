@@ -65,6 +65,14 @@ build CMakeFiles/GBT.dir/src/Loss.cpp.o: CXX_COMPILER__GBT_unscanned_Debug /home
   OBJECT_FILE_DIR = CMakeFiles/GBT.dir/src
   TARGET_SUPPORT_DIR = CMakeFiles/GBT.dir
 
+build CMakeFiles/GBT.dir/src/Binning.cpp.o: CXX_COMPILER__GBT_unscanned_Debug /home/sarwa/projects/gbt/src/Binning.cpp || cmake_object_order_depends_target_GBT
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/GBT.dir/src/Binning.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wconversion -Wshadow -fsanitize=address -fsanitize=undefined -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS
+  OBJECT_DIR = CMakeFiles/GBT.dir
+  OBJECT_FILE_DIR = CMakeFiles/GBT.dir/src
+  TARGET_SUPPORT_DIR = CMakeFiles/GBT.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target GBT
@@ -73,7 +81,7 @@ build CMakeFiles/GBT.dir/src/Loss.cpp.o: CXX_COMPILER__GBT_unscanned_Debug /home
 #############################################
 # Link the executable GBT
 
-build GBT: CXX_EXECUTABLE_LINKER__GBT_Debug CMakeFiles/GBT.dir/src/main.cpp.o CMakeFiles/GBT.dir/src/Loss.cpp.o
+build GBT: CXX_EXECUTABLE_LINKER__GBT_Debug CMakeFiles/GBT.dir/src/main.cpp.o CMakeFiles/GBT.dir/src/Loss.cpp.o CMakeFiles/GBT.dir/src/Binning.cpp.o
   CONFIG = Debug
   DEP_FILE = CMakeFiles/GBT.dir/link.d
   FLAGS = -g

@@ -1,16 +1,21 @@
+#include <cmath>
 #include <iostream>
 #include <vector>
 #include "Jet2.h"
-using namespace std;
+#include "Binning.h"
 
-vector<Jet2> calcJets(const vector<double>& y_pred, const vector<double>& y);
+
 
 int main(){
-    cout << "Build successful \n";
-    vector<double> y = {.8, 1.2, 1.0, .20, .45};
-    vector<double> y_pred = {.7, .8, .9, .2, .43};
-    vector<Jet2> calculatedVals = calcJets(y_pred, y);
-    for(auto cval : calculatedVals){
-        cout << cval.toString() << "\n";
+    std::cout << "Build successful \n";
+    std::vector<double> feat = {1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10};
+    std::vector vc_feature = make_valuecount_feature(feat);
+    for(auto& vc : vc_feature){
+        std::cout << vc.toString() << " ";
+    }
+    std::cout << "\n";
+    std::vector edges = find_feature_edges(vc_feature, 3);
+    for(double edge : edges){
+        std::cout << std::to_string(edge) << " ";
     }
 }

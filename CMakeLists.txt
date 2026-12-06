@@ -17,6 +17,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(GBT
     src/main.cpp
     src/Loss.cpp
+    src/Binning.cpp
 )
 
 # Warnings: every build
