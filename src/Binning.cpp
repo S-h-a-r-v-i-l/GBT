@@ -3,8 +3,47 @@
 #include <cassert>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
+#include <iterator>
 #include <limits>
 #include <numeric>
+
+std::vector<std::vector<double>> find_all_feature_edges(std::span<const std::vector<double>> features, size_t max_bin){
+    std::vector<std::vector<double>> all_feature_edges;
+    all_feature_edges.reserve(features.size());
+    for(const auto& feature: features){
+        all_feature_edges.push_back(find_feature_edges(make_valuecount_feature(feature), max_bin));
+    }
+    return all_feature_edges;
+}
+
+std::vector<std::vector<uint8_t>> get_binned_features(std::span<const std::vector<double>> all_feature_edges, std::span<const std::vector<double>> features){
+    assert(all_feature_edges.size() == features.size());
+    
+    std::vector<std::vector<uint8_t>> binned_features;
+    binned_features.reserve(features.size());
+    
+    for(size_t i = 0; i < all_feature_edges.size(); i++){
+        binned_features.push_back(bin_feature(all_feature_edges[i], features[i]));
+    }
+    return binned_features;
+}
+
+std::vector<uint8_t> bin_feature(const std::vector<double>& edges, const std::vector<double>& feature){
+    assert(!edges.empty());
+    assert(edges.size() <= 256);
+
+    std::vector<uint8_t> bin_indices;
+    bin_indices.reserve(feature.size());
+
+    std::ranges::transform(feature, std::back_inserter(bin_indices), 
+        [&edges](double feat){
+            auto it = std::ranges::lower_bound(edges, feat);
+            return static_cast<uint8_t>(it - edges.begin());    
+        }
+    );
+    return bin_indices;
+}
 
 std::vector<ValueCount> make_valuecount_feature(std::span<const double> feature){
     assert(!std::ranges::any_of(feature, [](double x) {
